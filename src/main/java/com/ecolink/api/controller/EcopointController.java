@@ -1,10 +1,13 @@
 package com.ecolink.api.controller;
 
 import com.ecolink.api.dto.EcoPointListItemDTO;
+import com.ecolink.api.repository.EcoPointRepository;
 import com.ecolink.api.service.EcoPointService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;
 
@@ -12,7 +15,8 @@ import java.util.Map;
 @RequestMapping("/api")
 public class EcopointController {
 
-	private final EcoPointService ecoPointService;
+	@Autowired
+	private EcoPointService ecoPointService;
 
 	public EcopointController(EcoPointService ecoPointService) {
 		this.ecoPointService = ecoPointService;
@@ -50,4 +54,22 @@ public class EcopointController {
 				)
 		));
 	}
+
+	@PostMapping("/images")
+	public ResponseEntity<?> handleImageUpload(@RequestParam("file") MultipartFile file) {
+		String filename = file.getOriginalFilename();
+
+		//return 201 med image object
+	};
+
+	/*
+	Response returns HTTP 201 with created image object (including image ID)
+Image is created with status isPublished: false by default (draft)
+Maximum image file size: 10MB
+Image optimization: auto-resize to 3 resolutions (thumbnail: 200px, medium: 600px, large: 1200px)
+alt_text field required (accessibility)
+title field required; description and caption optional
+Image dimensions extracted automatically
+*/
+
 }
